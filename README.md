@@ -2,7 +2,7 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,60:1D4ED8,100:38BDF8&height=200&section=header&text=ValenBloodhunter&fontSize=50&fontColor=38BDF8&fontAlignY=38&animation=fadeIn" alt="ValenBloodhunter Header" width="100%" />
 
   <a href="https://github.com/ValenBloodhunter">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&pause=1200&color=38BDF8&background=0D111700&center=true&vCenter=true&width=600&lines=%3CYOUR_TAGLINE_1%3E;%3CYOUR_TAGLINE_2%3E;%3CYOUR_TAGLINE_3%3E" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&pause=1200&color=38BDF8&background=0D111700&center=true&vCenter=true&width=600&lines=AI%2FML+%26+Full-Stack+Developer;Building+SkillSetu+%26+Warranty;Python+%E2%80%A2+TypeScript+%E2%80%A2+React" alt="Typing SVG" />
   </a>
 </div>
 
@@ -11,12 +11,12 @@
 ```yaml
 ValenBloodhunter@github
 -----------------------
-Focus:     <YOUR_CURRENT_FOCUS>
-Projects:  <YOUR_FEATURED_PROJECTS>
+Name:      Debashis Das
+Focus:     AI/ML, LLM Routing & Full-Stack Engineering
+Projects:  SkillSetu · Warranty · CampusFlow · curious-compiled
 Stack:     Auto-updated daily via GitHub Actions
-Website:   <YOUR_WEBSITE_OR_PORTFOLIO_URL>
-Contact:   <YOUR_EMAIL_OR_SOCIAL_HANDLE>
-Location:  <YOUR_LOCATION>
+Portfolio: https://github.com/ValenBloodhunter/curious-compiled
+Contact:   das.debashis.dev@gmail.com
 ```
 
 ### Contribution City
