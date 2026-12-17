@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -100,6 +101,30 @@ TOPIC_BADGES: dict[str, tuple[str, str]] = {
     "tensorflow": ("TensorFlow", "tensorflow"),
     "langchain": ("LangChain", "langchain"),
     "prisma": ("Prisma", "prisma"),
+}
+
+# Extra libraries / quant / systems tech for stack.json custom entries
+EXTRA_BADGES: dict[str, tuple[str, str]] = {
+    "numpy": ("NumPy", "numpy"),
+    "pandas": ("Pandas", "pandas"),
+    "scipy": ("SciPy", "scipy"),
+    "scikit-learn": ("scikit-learn", "scikitlearn"),
+    "sklearn": ("scikit-learn", "scikitlearn"),
+    "polars": ("Polars", "polars"),
+    "duckdb": ("DuckDB", "duckdb"),
+    "kafka": ("Kafka", "apachekafka"),
+    "apachekafka": ("Kafka", "apachekafka"),
+    "grpc": ("gRPC", "google"),
+    "cuda": ("CUDA", "nvidia"),
+    "cmake": ("CMake", "cmake"),
+    "llvm": ("LLVM", "llvm"),
+    "clickhouse": ("ClickHouse", "clickhouse"),
+    "prometheus": ("Prometheus", "prometheus"),
+    "grafana": ("Grafana", "grafana"),
+    "onnx": ("ONNX", "onnx"),
+    "ray": ("Ray", "ray"),
+    "huggingface": ("Hugging Face", "huggingface"),
+    "jupyter": ("Jupyter", "jupyter"),
 }
 
 
@@ -200,46 +225,105 @@ def aggregate_stack(
     return language_bytes, topic_counts
 
 
-def make_badge(label: str, logo: str) -> str:
+def make_badge(label: str, logo: str | None = None) -> str:
     """Build a cohesive Midnight/Electric Blue shields.io markdown badge."""
     safe_label = urllib.parse.quote(label, safe="")
-    safe_logo = urllib.parse.quote(logo, safe="")
-    badge_url = (
-        f"https://img.shields.io/badge/{safe_label}-161B22"
-        f"?{BADGE_PARAMS}&logo={safe_logo}"
-    )
+    badge_url = f"https://img.shields.io/badge/{safe_label}-161B22?{BADGE_PARAMS}"
+    if logo:
+        safe_logo = urllib.parse.quote(logo, safe="")
+        badge_url += f"&logo={safe_logo}"
     return f"![{label}]({badge_url})"
+
+
+def load_stack_config(config_path: Path) -> dict[str, Any]:
+    """Load stack.json if present, returning normalized exclude and custom dicts."""
+    if not config_path.exists():
+        return {"exclude": [], "custom": {}}
+    data = json.loads(config_path.read_text(encoding="utf-8"))
+    return {
+        "exclude": list(data.get("exclude") or []),
+        "custom": dict(data.get("custom") or {}),
+    }
+
+
+def save_stack_config(config_path: Path, config: dict[str, Any]) -> None:
+    """Persist stack.json cleanly with 2-space indentation."""
+    config_path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+
+
+def resolve_custom_badge(item: str | dict[str, str]) -> str:
+    """Resolve a custom stack entry (string or {label, logo}) into a badge."""
+    if isinstance(item, dict):
+        label = item["label"]
+        logo = item.get("logo")
+        return make_badge(label, logo)
+
+    key = item.strip().lower()
+    lookup: dict[str, tuple[str, str]] = {}
+    for lang, pair in LANGUAGE_BADGES.items():
+        lookup[lang.lower()] = pair
+    lookup.update(TOPIC_BADGES)
+    lookup.update(EXTRA_BADGES)
+
+    if key in lookup:
+        label, logo = lookup[key]
+        return make_badge(label, logo)
+
+    return make_badge(item.strip(), None)
 
 
 def render_stack_section(
     language_bytes: Counter[str],
     topic_counts: Counter[str],
+    custom_groups: dict[str, list[Any]] | None = None,
+    exclude: list[str] | None = None,
     max_languages: int = 12,
     max_tools: int = 16,
 ) -> str:
-    """Render the grouped Languages and Tools & Frameworks markdown block."""
+    """Render auto-detected repo stack and custom stack.json groups."""
+    excluded = {item.strip().lower() for item in (exclude or [])}
     sections: list[str] = []
 
-    if language_bytes:
+    filtered_langs = Counter(
+        {
+            lang: count
+            for lang, count in language_bytes.items()
+            if lang.strip().lower() not in excluded
+            and LANGUAGE_BADGES.get(lang, (lang, ""))[0].strip().lower() not in excluded
+        }
+    )
+    if filtered_langs:
         lang_badges: list[str] = []
-        for lang, _ in language_bytes.most_common(max_languages):
+        for lang, _ in filtered_langs.most_common(max_languages):
             if lang in LANGUAGE_BADGES:
                 label, logo = LANGUAGE_BADGES[lang]
             else:
                 label, logo = lang, lang.lower().replace(" ", "")
             lang_badges.append(make_badge(label, logo))
-        sections.append("**Languages**\n\n" + " ".join(lang_badges))
+        sections.append("**Languages (From Repositories)**\n\n" + " ".join(lang_badges))
 
-    if topic_counts:
-        # Map canonical display label back to its logo slug
+    filtered_topics = Counter(
+        {
+            label: count
+            for label, count in topic_counts.items()
+            if label.strip().lower() not in excluded
+        }
+    )
+    if filtered_topics:
         label_to_logo = {lbl: slug for lbl, slug in TOPIC_BADGES.values()}
         sorted_topics = sorted(
-            topic_counts.items(), key=lambda item: (-item[1], item[0].lower())
+            filtered_topics.items(), key=lambda item: (-item[1], item[0].lower())
         )[:max_tools]
         tool_badges = [
             make_badge(label, label_to_logo[label]) for label, _ in sorted_topics
         ]
-        sections.append("**Tools & Frameworks**\n\n" + " ".join(tool_badges))
+        sections.append("**Tools & Frameworks (From Repositories)**\n\n" + " ".join(tool_badges))
+
+    for group_name, items in (custom_groups or {}).items():
+        if not items:
+            continue
+        badges = [resolve_custom_badge(item) for item in items]
+        sections.append(f"**{group_name}**\n\n" + " ".join(badges))
 
     if not sections:
         return "_No public repositories or detected stack items yet._"
@@ -268,15 +352,111 @@ def update_readme(readme_path: Path, rendered_stack: str) -> bool:
     return True
 
 
-def main() -> int:
+def apply_cli_edits(config: dict[str, Any], args: argparse.Namespace) -> bool:
+    """Apply --add, --remove, --exclude, or --unexclude edits to stack config."""
+    modified = False
+
+    if args.add:
+        category, item = args.add
+        items = config["custom"].setdefault(category, [])
+        existing_lower = {
+            (x["label"] if isinstance(x, dict) else x).strip().lower() for x in items
+        }
+        if item.strip().lower() not in existing_lower:
+            items.append(item.strip())
+            modified = True
+
+    if args.remove:
+        target = args.remove.strip().lower()
+        for category in list(config["custom"].keys()):
+            before = config["custom"][category]
+            after = [
+                x
+                for x in before
+                if (x["label"] if isinstance(x, dict) else x).strip().lower() != target
+            ]
+            if len(after) != len(before):
+                modified = True
+                if after:
+                    config["custom"][category] = after
+                else:
+                    del config["custom"][category]
+
+    if args.exclude:
+        target = args.exclude.strip()
+        if target.lower() not in {x.lower() for x in config["exclude"]}:
+            config["exclude"].append(target)
+            modified = True
+
+    if args.unexclude:
+        target = args.unexclude.strip().lower()
+        before = config["exclude"]
+        after = [x for x in before if x.strip().lower() != target]
+        if len(after) != len(before):
+            config["exclude"] = after
+            modified = True
+
+    return modified
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Update README.md Tech Stack from GitHub repos and stack.json."
+    )
+    parser.add_argument(
+        "--add",
+        nargs=2,
+        metavar=("CATEGORY", "ITEM"),
+        help="Add a library/tool to a custom category in stack.json",
+    )
+    parser.add_argument(
+        "--remove",
+        metavar="ITEM",
+        help="Remove a library/tool from custom categories in stack.json",
+    )
+    parser.add_argument(
+        "--exclude",
+        metavar="ITEM",
+        help="Exclude an auto-detected language or topic from README.md",
+    )
+    parser.add_argument(
+        "--unexclude",
+        metavar="ITEM",
+        help="Remove an item from the exclude list in stack.json",
+    )
+    parser.add_argument(
+        "--no-sync",
+        action="store_true",
+        help="Only update stack.json without fetching GitHub API",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
     repo_root = Path(__file__).resolve().parent.parent
     readme_path = repo_root / "README.md"
+    config_path = repo_root / "stack.json"
+
+    config = load_stack_config(config_path)
+    if apply_cli_edits(config, args):
+        save_stack_config(config_path, config)
+        print(f"Updated {config_path.name}.")
+
+    if args.no_sync:
+        return 0
+
     token = os.environ.get("GITHUB_TOKEN") or None
     owner = resolve_owner()
 
     repos = fetch_public_repos(owner, token=token)
     language_bytes, topic_counts = aggregate_stack(repos, token=token)
-    rendered = render_stack_section(language_bytes, topic_counts)
+    rendered = render_stack_section(
+        language_bytes,
+        topic_counts,
+        custom_groups=config["custom"],
+        exclude=config["exclude"],
+    )
     changed = update_readme(readme_path, rendered)
 
     print(
