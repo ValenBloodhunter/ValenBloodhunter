@@ -16,7 +16,7 @@ from typing import Any
 
 START_MARKER = "<!-- TECH_STACK:START -->"
 END_MARKER = "<!-- TECH_STACK:END -->"
-BADGE_PARAMS = "style=for-the-badge&color=0D1117&logoColor=38BDF8"
+BADGE_PARAMS = "style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8"
 
 # (display_label, simpleicons_slug)
 LANGUAGE_BADGES: dict[str, tuple[str, str]] = {
@@ -205,7 +205,7 @@ def make_badge(label: str, logo: str) -> str:
     safe_label = urllib.parse.quote(label, safe="")
     safe_logo = urllib.parse.quote(logo, safe="")
     badge_url = (
-        f"https://img.shields.io/badge/{safe_label}-0D1117"
+        f"https://img.shields.io/badge/{safe_label}-161B22"
         f"?{BADGE_PARAMS}&logo={safe_logo}"
     )
     return f"![{label}]({badge_url})"

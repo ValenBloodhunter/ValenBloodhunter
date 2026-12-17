@@ -12,9 +12,10 @@ import update_stack  # noqa: E402
 class TestUpdateStack(unittest.TestCase):
     def test_make_badge_uses_midnight_blue_palette(self) -> None:
         badge = update_stack.make_badge("C#", "csharp")
-        self.assertIn("https://img.shields.io/badge/C%23-0D1117?", badge)
+        self.assertIn("https://img.shields.io/badge/C%23-161B22?", badge)
         self.assertIn("style=for-the-badge", badge)
-        self.assertIn("color=0D1117", badge)
+        self.assertIn("labelColor=161B22", badge)
+        self.assertIn("color=161B22", badge)
         self.assertIn("logoColor=38BDF8", badge)
         self.assertIn("logo=csharp", badge)
 
