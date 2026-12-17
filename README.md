@@ -28,7 +28,9 @@ Location:  <YOUR_LOCATION>
 ### Tech Stack
 
 <!-- TECH_STACK:START -->
-_Tech stack badges are auto-generated daily by GitHub Actions._
+**Languages**
+
+![Python](https://img.shields.io/badge/Python-0D1117?style=for-the-badge&color=0D1117&logoColor=38BDF8&logo=python) ![JavaScript](https://img.shields.io/badge/JavaScript-0D1117?style=for-the-badge&color=0D1117&logoColor=38BDF8&logo=javascript) ![CSS3](https://img.shields.io/badge/CSS3-0D1117?style=for-the-badge&color=0D1117&logoColor=38BDF8&logo=css3) ![TypeScript](https://img.shields.io/badge/TypeScript-0D1117?style=for-the-badge&color=0D1117&logoColor=38BDF8&logo=typescript) ![HTML5](https://img.shields.io/badge/HTML5-0D1117?style=for-the-badge&color=0D1117&logoColor=38BDF8&logo=html5) ![GLSL](https://img.shields.io/badge/GLSL-0D1117?style=for-the-badge&color=0D1117&logoColor=38BDF8&logo=glsl) ![Jupyter Notebook](https://img.shields.io/badge/Jupyter%20Notebook-0D1117?style=for-the-badge&color=0D1117&logoColor=38BDF8&logo=jupyternotebook)
 <!-- TECH_STACK:END -->
 
 ### Stats & Activity
