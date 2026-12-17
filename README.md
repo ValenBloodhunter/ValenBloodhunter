@@ -29,9 +29,17 @@ Contact:   das.debashis.dev@gmail.com
 ### Tech Stack
 
 <!-- TECH_STACK:START -->
-**Languages**
+**Languages (From Repositories)**
 
 ![Python](https://img.shields.io/badge/Python-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=python) ![JavaScript](https://img.shields.io/badge/JavaScript-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=javascript) ![CSS3](https://img.shields.io/badge/CSS3-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=css3) ![TypeScript](https://img.shields.io/badge/TypeScript-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=typescript) ![HTML5](https://img.shields.io/badge/HTML5-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=html5) ![GLSL](https://img.shields.io/badge/GLSL-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=glsl) ![Jupyter Notebook](https://img.shields.io/badge/Jupyter%20Notebook-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=jupyternotebook)
+
+**AI / ML & Quant**
+
+![PyTorch](https://img.shields.io/badge/PyTorch-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=pytorch) ![NumPy](https://img.shields.io/badge/NumPy-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=numpy) ![Pandas](https://img.shields.io/badge/Pandas-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=pandas) ![SciPy](https://img.shields.io/badge/SciPy-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=scipy) ![scikit-learn](https://img.shields.io/badge/scikit-learn-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=scikitlearn) ![Polars](https://img.shields.io/badge/Polars-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=polars) ![DuckDB](https://img.shields.io/badge/DuckDB-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=duckdb)
+
+**Systems & Infrastructure**
+
+![C++](https://img.shields.io/badge/C%2B%2B-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=cplusplus) ![Rust](https://img.shields.io/badge/Rust-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=rust) ![Linux](https://img.shields.io/badge/Linux-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=linux) ![Docker](https://img.shields.io/badge/Docker-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=docker) ![Redis](https://img.shields.io/badge/Redis-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=redis) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=postgresql) ![Kafka](https://img.shields.io/badge/Kafka-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=apachekafka)
 <!-- TECH_STACK:END -->
 
 ### Stats & Activity
