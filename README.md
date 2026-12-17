@@ -30,3 +30,14 @@ Location:  <YOUR_LOCATION>
 <!-- TECH_STACK:START -->
 _Tech stack badges are auto-generated daily by GitHub Actions._
 <!-- TECH_STACK:END -->
+
+### Stats & Activity
+
+<div align="center">
+  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=ValenBloodhunter&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=38BDF8&text_color=8B949E&ring_color=1D4ED8" alt="GitHub Stats" />
+  <img width="49%" src="https://streak-stats.demolab.com/?user=ValenBloodhunter&theme=tokyonight&hide_border=true&background=0D1117&ring=38BDF8&fire=38BDF8&currStreakLabel=38BDF8&sideLabels=8B949E&dates=8B949E&currStreakNum=F0F6FC&sideNums=F0F6FC&stroke=161B22" alt="GitHub Streak" />
+</div>
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,60:1D4ED8,100:38BDF8&height=100&section=footer" alt="Footer Wave" width="100%" />
+</div>
