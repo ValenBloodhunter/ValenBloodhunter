@@ -50,13 +50,32 @@ class TestUpdateStack(unittest.TestCase):
 
     def test_render_stack_section_groups_languages_and_tools(self) -> None:
         rendered = update_stack.render_stack_section(
-            Counter({"Python": 1000, "Rust": 500}),
+            Counter({"Python": 1000, "Rust": 500, "HTML": 100}),
             Counter({"Docker": 2, "FastAPI": 1}),
+            custom_groups={"AI / ML & Quant": ["PyTorch", "QuantLib"]},
+            exclude=["HTML"],
         )
-        self.assertIn("**Languages**", rendered)
-        self.assertIn("**Tools & Frameworks**", rendered)
+        self.assertIn("**Languages (From Repositories)**", rendered)
+        self.assertIn("**Tools & Frameworks (From Repositories)**", rendered)
+        self.assertIn("**AI / ML & Quant**", rendered)
+        self.assertNotIn("HTML5", rendered)
+        self.assertIn("logo=pytorch", rendered)
+        self.assertIn("![QuantLib](https://img.shields.io/badge/QuantLib-161B22?", rendered)
+        self.assertNotIn("QuantLib-161B22?style=for-the-badge&labelColor=161B22&color=161B22&logoColor=38BDF8&logo=", rendered)
         self.assertLess(rendered.index("Python"), rendered.index("Rust"))
         self.assertLess(rendered.index("Docker"), rendered.index("FastAPI"))
+
+    def test_apply_cli_edits_adds_removes_and_excludes(self) -> None:
+        config = {"exclude": [], "custom": {"Quant": ["NumPy"]}}
+        args = update_stack.parse_args(["--add", "Quant", "Polars", "--exclude", "CSS"])
+        self.assertTrue(update_stack.apply_cli_edits(config, args))
+        self.assertEqual(config["custom"]["Quant"], ["NumPy", "Polars"])
+        self.assertEqual(config["exclude"], ["CSS"])
+
+        args_rm = update_stack.parse_args(["--remove", "numpy", "--unexclude", "css"])
+        self.assertTrue(update_stack.apply_cli_edits(config, args_rm))
+        self.assertEqual(config["custom"]["Quant"], ["Polars"])
+        self.assertEqual(config["exclude"], [])
 
     def test_update_readme_replaces_only_marker_content(self) -> None:
         with TemporaryDirectory() as tmpdir:
