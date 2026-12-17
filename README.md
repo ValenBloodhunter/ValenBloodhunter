@@ -18,3 +18,15 @@ Website:   <YOUR_WEBSITE_OR_PORTFOLIO_URL>
 Contact:   <YOUR_EMAIL_OR_SOCIAL_HANDLE>
 Location:  <YOUR_LOCATION>
 ```
+
+### Contribution City
+
+<div align="center">
+  <img src="./profile-3d-contrib/profile-night-view.svg" alt="ValenBloodhunter 3D Contribution City" width="100%" />
+</div>
+
+### Tech Stack
+
+<!-- TECH_STACK:START -->
+_Tech stack badges are auto-generated daily by GitHub Actions._
+<!-- TECH_STACK:END -->
