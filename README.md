@@ -5,3 +5,16 @@
     <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&pause=1200&color=38BDF8&background=0D111700&center=true&vCenter=true&width=600&lines=%3CYOUR_TAGLINE_1%3E;%3CYOUR_TAGLINE_2%3E;%3CYOUR_TAGLINE_3%3E" alt="Typing SVG" />
   </a>
 </div>
+
+### `$ neofetch --user ValenBloodhunter`
+
+```yaml
+ValenBloodhunter@github
+-----------------------
+Focus:     <YOUR_CURRENT_FOCUS>
+Projects:  <YOUR_FEATURED_PROJECTS>
+Stack:     Auto-updated daily via GitHub Actions
+Website:   <YOUR_WEBSITE_OR_PORTFOLIO_URL>
+Contact:   <YOUR_EMAIL_OR_SOCIAL_HANDLE>
+Location:  <YOUR_LOCATION>
+```
