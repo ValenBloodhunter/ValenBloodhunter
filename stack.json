@@ -1,0 +1,23 @@
+{
+  "exclude": [],
+  "custom": {
+    "AI / ML & Quant": [
+      "PyTorch",
+      "NumPy",
+      "Pandas",
+      "SciPy",
+      "scikit-learn",
+      "Polars",
+      "DuckDB"
+    ],
+    "Systems & Infrastructure": [
+      "C++",
+      "Rust",
+      "Linux",
+      "Docker",
+      "Redis",
+      "PostgreSQL",
+      "Kafka"
+    ]
+  }
+}
